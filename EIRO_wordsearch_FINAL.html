@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<title>EIRO Word Search</title>
+<link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap' rel='stylesheet'>
+<style>
+body {font-family:'Montserrat',sans-serif;text-align:center;background:#f5f5f5;}
+h2 {color:#333;}
+.grid {display:grid;grid-template-columns:repeat(18,32px);justify-content:center;gap:4px;margin:20px;}
+.cell {width:32px;height:32px;background:#333;color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px;font-weight:600;}
+.cell.selected {background:#FF5545;}
+.words span {margin:6px;display:inline-block;font-weight:600;color:#333;}
+.words .found {color:#FF5545;text-decoration:line-through;}
+</style>
+</head>
+<body>
+<h2>Find the Words</h2>
+<div id='grid' class='grid'></div>
+<div id='words' class='words'></div>
+
+<script>
+const words=["EIRO","JAGUAR","LANDROVER","DEFENDER","DISCOVERY","RANGEROVER","IRELAND","NORWAY","SWEDEN","FINLAND","POLAND","TURKEY","ROMANIA","SWITZERLAND","HUNGARY"];
+const display=["EIRO","JAGUAR","LAND ROVER","DEFENDER","DISCOVERY","RANGE ROVER","IRELAND","NORWAY","SWEDEN","FINLAND","POLAND","TURKEY","ROMANIA","SWITZERLAND","HUNGARY"];
+
+const gridData=[
+"EHZSWEDENXTRPLKJHG",
+"JAGUARBVNMPLQAZWSX",
+"LKJHGFDSTURKEYQWER",
+"QAZXSWEDCVFRPOLAND",
+"YTREWQLANDROVERBNM",
+"NBVCXZLKJHGFDSAPOI",
+"DISCOVERYMNBVCXZQA",
+"POIUYTREWQLKJHGFXC",
+"HUNGARYASDFGHJKLZX",
+"ZXCVBNMASDFGHJKLPO",
+"ROMANIAQWERTYUIOPA",
+"POIUYTREWQASDFGHJK",
+"IRELANDZXCVBNMASDF",
+"LKJHGFDSAPOIUYTREW",
+"FINLANDMNBVCXZLKJH",
+"QWERTYUIOPASDFGHJK",
+"SWITZERLANDZXCVBNM",
+"RANGEROVERABCDEFGH"
+];
+
+let selected=[]; let mouseDown=false;
+const grid=document.getElementById('grid');
+
+// build grid immediately
+for(let r of gridData){
+  for(let l of r){
+    let div=document.createElement('div');
+    div.className='cell';
+    div.textContent=l;
+    div.onmousedown=()=>{mouseDown=true;select(div)};
+    div.onmouseover=()=>{if(mouseDown) select(div)};
+    grid.appendChild(div);
+  }
+}
+
+document.addEventListener('mouseup',()=>{mouseDown=false;check();clear();});
+
+function select(c){
+ if(!c.classList.contains('selected')){
+   c.classList.add('selected');
+   selected.push(c.textContent);
+ }
+}
+
+function clear(){
+ document.querySelectorAll('.cell').forEach(c=>c.classList.remove('selected'));
+ selected=[];
+}
+
+function check(){
+ let w=selected.join('');
+ let rev=w.split('').reverse().join('');
+ words.forEach(wd=>{
+  if(w===wd||rev===wd){
+    document.getElementById(wd).classList.add('found');
+  }
+ });
+}
+
+const list=document.getElementById('words');
+words.forEach((w,i)=>{
+ let s=document.createElement('span');
+ s.textContent=display[i];
+ s.id=w;
+ list.appendChild(s);
+});
+
+</script>
+</body>
+</html>
